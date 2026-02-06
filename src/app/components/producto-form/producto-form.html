@@ -1,0 +1,58 @@
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">{{ esEdicion ? 'Editar' : 'Nuevo' }} Producto</h4>
+                </div>
+                <div class="card-body">
+                    
+                    <form (ngSubmit)="guardar()">
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Nombre del Producto</label>
+                            <input type="text" class="form-control" [(ngModel)]="producto.nombre" name="nombre" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Precio (S/)</label>
+                                <input type="number" class="form-control" [(ngModel)]="producto.precio" name="precio" required step="0.10">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Stock</label>
+                                <input type="number" class="form-control" 
+                                       [(ngModel)]="producto.stock" name="stock" 
+                                       required min="0">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Categoría</label>
+                            <select class="form-select" name="categoria" 
+                                    [(ngModel)]="producto.categoria" 
+                                    [compareWith]="compararCategoria" required>
+                                <option [ngValue]="undefined">-- Seleccione --</option>
+                                <option *ngFor="let c of categorias" [ngValue]="c">
+                                    {{ c.nombre }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                {{ esEdicion ? 'Actualizar' : 'Guardar' }}
+                            </button>
+                            <button type="button" class="btn btn-secondary" routerLink="/productos">
+                                Cancelar
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>  

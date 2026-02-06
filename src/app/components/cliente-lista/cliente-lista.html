@@ -1,0 +1,105 @@
+<div class="container my-5 fade-in">
+    <div class="text-center mb-4">
+        <h2 class="display-6 text-primary fw-bold">👥 Gestión de Clientes y Ventas</h2>
+        <p class="text-muted">Administra tu cartera de clientes y sus historiales de compra</p>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4 bg-light">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                
+                <div class="col-md-5">
+                    <label class="form-label small fw-bold text-muted">Nombre del Cliente</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" placeholder="Ej: Juan Pérez..." 
+                               [(ngModel)]="nombreBuscar" (keyup.enter)="buscarPorNombre()">
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="form-label small fw-bold text-muted">Teléfono</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-telephone"></i></span>
+                        <input type="text" class="form-control" placeholder="Ej: 987654321..." 
+                               [(ngModel)]="telefonoBuscar" (keyup.enter)="buscarPorTelefono()">
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <button class="btn btn-dark w-100" (click)="limpiar()" title="Recargar lista completa">
+                        <i class="bi bi-arrow-clockwise"></i> Ver Todos
+                    </button>
+                </div>
+            </div>
+        </div>
+     </div>
+
+     <div class="d-flex justify-content-end mb-3">
+        
+   <button class="btn btn-outline-dark me-2" routerLink="/ventas">
+            <i class="bi bi-journal-text"></i> Historial de las Ventas
+    </button>
+
+    <button class="btn btn-primary me-2" routerLink="/caja">
+        <i class="bi bi-cart-fill"></i> Ir a caja
+    </button>
+
+    <button class="btn btn-success" routerLink="/cliente-form">
+        <i class="bi bi-person-plus-fill"></i> Nuevo Cliente
+    </button>
+        
+    </div>
+
+    <div class="card shadow border-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th class="text-center">Historial</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr *ngFor="let c of clientes">
+                        <td class="ps-4 fw-bold text-muted">#{{ c.idCliente }}</td>
+                        
+                        <td class="fw-semibold">{{ c.nombre }}</td>
+                        
+                        <td>
+                            <span class="text-muted small"><i class="bi bi-phone"></i></span> {{ c.telefono }}
+                        </td>
+
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-info fw-bold" [routerLink]="['/cliente-ventas', c.idCliente]">
+                                <i class="bi bi-receipt"></i> Ver Ventas
+                            </button>
+                        </td>
+
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-light text-primary border me-2" [routerLink]="['/cliente-editar', c.idCliente]" title="Editar">
+                                <i class="bi bi-pencil-fill"></i>
+                            </button>
+                            <button class="btn btn-sm btn-light text-danger border" (click)="eliminarCliente(c.idCliente!)" title="Eliminar">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        </td>
+                        
+                    </tr>
+
+                    <tr *ngIf="clientes.length === 0">
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-people display-4 d-block mb-3"></i>
+                            No se encontraron clientes.
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

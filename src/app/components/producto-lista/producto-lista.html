@@ -1,0 +1,124 @@
+<div class="container my-5 fade-in">
+    <div class="text-center mb-4">
+        <h2 class="display-6 text-primary fw-bold">📦 Gestión de Inventario</h2>
+        <p class="text-muted">Administra tus productos de forma eficiente</p>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4 bg-light">
+        <div class="card-body">
+            
+            <div class="row g-2 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-muted">Nombre</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control" placeholder="Ej: Coca Cola..." 
+                               [(ngModel)]="nombreBuscar" (keyup.enter)="buscarPorNombre()">
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-muted">Categoría</label>
+                    <select class="form-select" [(ngModel)]="categoriaSeleccionada" (change)="filtrarPorCategoria()">
+                        <option [ngValue]="null">--- Ver Todos ---</option>
+                        <option *ngFor="let c of categorias" [value]="c.idCategoria">
+                            {{ c.nombre }}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-4 d-flex gap-2 align-items-end">
+                    <button class="btn btn-warning flex-fill" (click)="buscarStockBajo()" title="Ver stock bajo">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Stock Bajo
+                    </button>
+                    <button class="btn btn-dark" (click)="limpiarFiltros()" title="Limpiar todo">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-2 align-items-end">
+                <div class="col-md-8">
+                    <label class="form-label small fw-bold text-muted">Rango de Precios</label>
+                    <div class="input-group">
+                        <span class="input-group-text">S/</span>
+                        <input type="number" class="form-control" placeholder="Min" [(ngModel)]="precioMin">
+                        <span class="input-group-text">-</span>
+                        <input type="number" class="form-control" placeholder="Max" [(ngModel)]="precioMax">
+                        <button class="btn btn-primary" (click)="buscarPorPrecio()">
+                            <i class="bi bi-funnel"></i> Filtrar Precio
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end mb-3 gap-2">
+        <button class="btn btn-info text-white" routerLink="/categorias">
+            <i class="bi bi-tags-fill"></i> Gestionar Categorías
+        </button>
+        <button class="btn btn-success" routerLink="/producto-form">
+            <i class="bi bi-plus-lg"></i> Nuevo Producto
+        </button>
+    </div>
+
+    <div class="card shadow border-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th class="text-center">Stock</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="cargando">
+                        <td colspan="6" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Cargando...</span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr *ngFor="let prod of productos">
+                        <td class="ps-4 fw-bold text-muted">#{{ prod.idProducto }}</td>
+                        <td class="fw-semibold">{{ prod.nombre }}</td>
+                        <td>
+                            <span class="badge bg-info text-dark bg-opacity-25 border border-info">
+                                {{ prod.categoria?.nombre || 'Sin Categoría' }}
+                            </span>
+                        </td>
+                        <td class="text-success fw-bold">S/ {{ prod.precio | number:'1.2-2' }}</td>
+                        <td class="text-center">
+                            <span class="badge rounded-pill" 
+                                  [class.bg-success]="prod.stock > 10" 
+                                  [class.bg-danger]="prod.stock <= 10">
+                                {{ prod.stock }} un.
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-light text-primary border me-2" [routerLink]="['/producto-editar', prod.idProducto]">
+                                <i class="bi bi-pencil-fill"></i>
+                            </button>
+                            <button class="btn btn-sm btn-light text-danger border" (click)="eliminarProducto(prod.idProducto!)">
+                                <i class="bi bi-trash-fill"></i>
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="!cargando && productos.length === 0">
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            No se encontraron productos.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

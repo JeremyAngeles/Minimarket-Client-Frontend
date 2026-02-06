@@ -1,0 +1,49 @@
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="text-primary">Gestión de Categorías</h3>
+                <button class="btn btn-secondary" routerLink="/productos">
+                    <i class="bi bi-arrow-left"></i> Volver a Productos
+                </button>
+            </div>
+
+            <div class="card shadow p-4">
+                
+                <div class="input-group mb-3">
+                    <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" placeholder="Buscar categoría..." 
+                           [(ngModel)]="nombreBuscar" (keyup)="buscar()"> 
+                           </div>
+
+                <hr>
+
+                <label class="form-label fw-bold text-success">Agregar Nueva:</label>
+                <div class="input-group mb-4">
+                    <input type="text" class="form-control form-control-lg border-success" 
+                           placeholder="Escribe el nombre (ej. Lácteos) y presiona Enter" 
+                           [(ngModel)]="nombreNueva" (keyup.enter)="agregar()">
+                    <button class="btn btn-success" (click)="agregar()">
+                        <i class="bi bi-plus-lg"></i> Agregar
+                    </button>
+                </div>
+
+                <div class="list-group">
+                    <div *ngFor="let c of categorias" class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="fs-5">{{ c.nombre }}</span>
+                        
+                        <button class="btn btn-outline-danger btn-sm" (click)="eliminar(c.idCategoria!)" title="Eliminar">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+
+                    <div *ngIf="categorias.length === 0" class="text-center text-muted py-4">
+                        No hay categorías encontradas.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

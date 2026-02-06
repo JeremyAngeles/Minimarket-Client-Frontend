@@ -1,0 +1,153 @@
+<div class="container-fluid px-4 my-4 fade-in">
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="display-6 fw-bold text-dark mb-0">
+                <i class="bi bi-shop"></i> Módulo de Caja
+            </h2>
+            <p class="text-muted mb-0">Punto de Venta</p>
+        </div>
+        
+        <div class="d-flex gap-2">
+            <button *ngIf="cajaAbierta" 
+                    class="btn btn-danger shadow-sm" 
+                    (click)="resetearCaja()" 
+                    title="Cancelar venta y volver al inicio">
+                <i class="bi bi-x-circle"></i> Cancelar / Nueva Atención
+            </button>
+            <span class="badge bg-light text-dark border fs-6 shadow-sm">
+                <i class="bi bi-calendar-event"></i> {{ hoy | date:'fullDate' }}
+            </span>
+        </div>
+    </div>
+
+    <div *ngIf="!cajaAbierta" class="card shadow-lg border-0 mx-auto mt-5" style="max-width: 600px;">
+        <div class="card-header bg-primary text-white py-3 text-center">
+            <h4 class="mb-0">👋 Iniciar Nueva Atención</h4>
+        </div>
+        <div class="card-body p-5">
+            <div class="mb-4">
+                <label class="form-label text-muted fw-bold">Seleccionar Cliente</label>
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-light"><i class="bi bi-person-circle"></i></span>
+                    <select class="form-select" [(ngModel)]="clienteSeleccionado">
+                        <option [ngValue]="null">-- Buscar Cliente --</option>
+                        <option *ngFor="let c of clientes" [value]="c.idCliente">
+                            {{ c.nombre }} ({{ c.telefono }})
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary w-100 btn-lg shadow-sm" 
+                    (click)="abrirCaja()" 
+                    [disabled]="!clienteSeleccionado">
+                <i class="bi bi-cart-check"></i> ABRIR CAJA
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="cajaAbierta" class="row g-3">
+        
+        <div class="col-md-7">
+            <div class="card shadow border-0 h-100">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h5 class="text-primary mb-0"><i class="bi bi-search"></i> Catálogo de Productos</h5>
+                </div>
+                <div class="card-body bg-light">
+                    
+                    <div class="row g-2 mb-4 p-3 bg-white rounded shadow-sm border">
+                        <div class="col-md-7">
+                            <label class="small fw-bold text-muted">Producto</label>
+                            <select class="form-select" [(ngModel)]="productoSeleccionado">
+                                <option [ngValue]="null">Seleccionar...</option>
+                                <option *ngFor="let p of productos" [ngValue]="p" [disabled]="p.stock <= 0">
+                                    {{ p.nombre }} (S/ {{ p.precio }}) - Stock: {{ p.stock }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="small fw-bold text-muted">Cant.</label>
+                            <input type="number" class="form-control" [(ngModel)]="cantidad" min="1">
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button class="btn btn-success w-100" (click)="agregarProducto()" [disabled]="!productoSeleccionado">
+                                <i class="bi bi-plus-lg"></i> Agregar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center py-5 text-muted opacity-50">
+                        <i class="bi bi-upc-scan display-1"></i>
+                        <p class="mt-2">Escanea o selecciona productos para armar el carrito.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow border-0 h-100 border-top border-5 border-success">
+                
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+                    <div>
+                        <span class="fw-bold d-block">
+                            <i class="bi bi-receipt"></i> 
+                            {{ (ventaActual?.idVenta === 0) ? 'TICKET (BORRADOR)' : 'Ticket #' + ventaActual?.idVenta }}
+                        </span>
+                        <small class="text-white-50">{{ ventaActual?.cliente?.nombre }}</small>
+                    </div>
+                    <span class="badge bg-warning text-dark">EN PROCESO</span>
+                </div>
+                
+                <div class="card-body p-0 table-responsive" style="max-height: 450px; overflow-y: auto;">
+                    <table class="table table-striped mb-0 align-middle">
+                        <thead class="table-light sticky-top">
+                            <tr>
+                                <th>Desc.</th>
+                                <th class="text-center">Cant.</th>
+                                <th class="text-end">SubT.</th>
+                                <th style="width: 50px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of carrito; let i = index">
+    
+                            <td>{{ item.producto?.nombre }}</td>
+                            <td class="text-center">{{ item.cantidad }}</td>
+                            <td class="text-end">S/ {{ item.subTotal | number:'1.2-2' }}</td>
+                            
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-danger" (click)="quitarProducto(i)">
+                                    <i class="bi bi-trash-fill"></i>
+                                </button>
+                            </td>
+
+                        </tr>
+                            <tr *ngIf="carrito.length === 0">
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <i class="bi bi-basket display-4"></i><br>
+                                    Carrito vacío
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card-footer bg-white p-4 border-top">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="h5 text-muted mb-0">TOTAL A PAGAR:</span>
+                        <span class="display-6 fw-bold text-success">
+                            S/ {{ calcularTotal() | number:'1.2-2' }}
+                        </span>
+                    </div>
+                    <button class="btn btn-dark w-100 btn-lg py-3 shadow" 
+                            (click)="cerrarCaja()" 
+                            [disabled]="carrito.length === 0">
+                        <i class="bi bi-cash-coin me-2"></i> COBRAR Y FINALIZAR
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

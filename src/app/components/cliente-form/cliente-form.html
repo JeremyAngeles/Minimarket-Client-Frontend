@@ -1,0 +1,30 @@
+<div class="container my-5">
+    <div class="card col-md-6 offset-md-3 shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>{{ esEdicion ? 'Editar' : 'Nuevo' }} Cliente</h4>
+        </div>
+        <div class="card-body">
+            <form (ngSubmit)="guardar()">
+                
+                <div class="mb-3">
+                    <label class="form-label">Nombre Completo</label>
+                    <input type="text" class="form-control" 
+                           [(ngModel)]="cliente.nombre" name="nombre" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" 
+                           [(ngModel)]="cliente.telefono" name="telefono" 
+                           required minlength="9" maxlength="9" placeholder="987654321">
+                    <div class="form-text">Debe tener 9 dígitos exactos.</div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" routerLink="/clientes">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
